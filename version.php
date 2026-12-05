@@ -27,8 +27,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_courseupload';
-$plugin->version = 2026101611;
-$plugin->release = '1.4.0';
+$plugin->version = 2026101612;
+$plugin->release = '1.4.1';
 $plugin->requires = 2025100600;
 $plugin->supported = [501, 503];
 $plugin->maturity = MATURITY_BETA;

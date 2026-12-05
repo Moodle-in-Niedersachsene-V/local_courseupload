@@ -24,8 +24,9 @@ use local_courseupload\local\submission_manager;
 /**
  * Ad hoc task that restores one submission hidden into the review category; queued, not scheduled.
  *
- * Runs as the user who queued it, or as the site administrator for automatic restores. A failure is recorded on the submission for the
- * moderation page instead of letting the task retry on its own; moderators restart it there.
+ * Runs as the user who queued it, or as the site administrator for automatic restores. A failure
+ * is recorded on the submission for the moderation page instead of letting the task retry on its
+ * own; moderators restart it there.
  *
  * Custom data: submissionid (int).
  *

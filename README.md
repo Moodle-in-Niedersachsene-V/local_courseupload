@@ -226,6 +226,7 @@ Die Tests decken Linkprüfung, Sicherungsprüfung (ZIP, tar.gz, echte Moodle-Sic
 | 2026101609 | 1.3.1 | Link „Kurseinreichungen“ mit Zahl offener Einreichungen in der oberen Navigationsleiste, nur für Moderation und Administration |
 | 2026101610 | 1.3.2 | Eigene Ursachen für Fehler beim Auslesen (Lesekonto, Ordnerpfad) statt Hinweis auf den File-Drop-Link; technische Details im Verbindungstest nur einmal |
 | 2026101611 | 1.4.0 | Prüfung im Kurs vor der Freigabe: Wiederherstellung verborgen in einen Prüfbereich (automatisch oder per Button), Status „In Prüfung“, Freigabe verschiebt den Kurs in den Zielbereich und veröffentlicht ihn, Ablehnen löscht den Prüfkurs; Hinweise zu Kontoname/App-Passwort und Moderationsordner |
+| 2026101612 | 1.4.1 | Nur Codestil: zu lange Kommentarzeile in classes/task/restore_submission.php umbrochen (CI-Fehler moodle.Files.LineLength) |
 
 ## Lizenz
 
