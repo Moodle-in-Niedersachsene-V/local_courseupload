@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/courseupload/db" VERSION="2026101608" COMMENT="XMLDB file for local_courseupload"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_courseupload" COMMENT="Course backups submitted by teachers for moderation">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Submitting user"/>
+        <FIELD NAME="title" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Course title"/>
+        <FIELD NAME="subject" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="School subjects, one per line"/>
+        <FIELD NAME="schooltype" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="Types of school, one per line"/>
+        <FIELD NAME="gradelevel" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="Grade levels, one per line"/>
+        <FIELD NAME="description" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Short description, plain text"/>
+        <FIELD NAME="license" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="Moodle license shortname"/>
+        <FIELD NAME="tags" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Comma-separated tags, suggested by the submitter and final after approval"/>
+        <FIELD NAME="contactname" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Name given by the submitter"/>
+        <FIELD NAME="contactemail" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false" COMMENT="Email address given by the submitter"/>
+        <FIELD NAME="school" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="School given by the submitter"/>
+        <FIELD NAME="copyrightconfirmed" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Time the submitter confirmed the copyright statement"/>
+        <FIELD NAME="namecredit" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Time the submitter agreed to be named in the course description"/>
+        <FIELD NAME="contactcleared" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Time name, email and school were deleted"/>
+        <FIELD NAME="ncfilename" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="File name in the Nextcloud moderation folder"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="pending" SEQUENCE="false" COMMENT="pending, approved or rejected"/>
+        <FIELD NAME="categoryid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Course category chosen on approval"/>
+        <FIELD NAME="restorestatus" TYPE="char" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="queued, done or failed"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Course created by the restore"/>
+        <FIELD NAME="restoreerror" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Error of the last failed restore"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="status" UNIQUE="false" FIELDS="status"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>
